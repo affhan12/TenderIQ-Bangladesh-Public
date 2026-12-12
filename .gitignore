@@ -1,0 +1,55 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.part
+
+# Local databases and backups
+*.sqlite
+*.sqlite3
+*.db
+
+# Private storage
+backend/storage/*
+!backend/storage/.gitkeep
+
+
+# Original research archive: kept locally, not published (all TenderIQ files are copied into research/, docs/, visualizations/)
+data/raw/
+
+# Local-only files (kept on disk, not published)
+backend/docs/API.md
+backend/docs/IMPLEMENTATION_SUMMARY.md
+backend/frontend-integration/
+research/datasets/sample_tender_documents/
+research/datasets/TenderIQ_Final_Master_Backup.csv
+research/datasets/manual_review/tender_document_evidence_tracker_backup_before_step65.csv
+research/notebooks/master_versions/
+docs/project_overview/*.docx
