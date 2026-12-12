@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/*
+ * TenderIQ design system — "Sage Enterprise + Soft Blue + Deep Green"
+ * Deep forest green: sidebar and brand · Sage: page background and quiet surfaces
+ * Soft blue: charts, secondary actions, information · Emerald: primary actions, success
+ * White: cards and content surfaces.
+ */
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-forest-950: #0b2219;
+  --color-forest-900: #10301f;
+  --color-forest-800: #173f2c;
+  --color-forest-700: #1f5039;
+  --color-forest-600: #2b6549;
+
+  --color-sage-25: #fafbf8;
+  --color-sage-50: #f4f6f1;
+  --color-sage-100: #eaeee5;
+  --color-sage-200: #dbe2d4;
+  --color-sage-300: #c3cdb9;
+  --color-sage-400: #a2b096;
+  --color-sage-500: #7f8e74;
+  --color-sage-700: #4e5a47;
+
+  --color-softblue-50: #eef4fd;
+  --color-softblue-100: #dce8fb;
+  --color-softblue-200: #bcd2f6;
+  --color-softblue-300: #93b4f0;
+  --color-softblue-400: #6f97e3;
+  --color-softblue-500: #4f7ed4;
+  --color-softblue-600: #3d68b8;
+  --color-softblue-700: #2f5394;
+
+  --color-background: #f4f6f1;
+  --color-foreground: #16211a;
+  --color-card: #ffffff;
+  --color-card-foreground: #16211a;
+  --color-muted: #eef1ea;
+  --color-muted-foreground: #5e6b58;
+  --color-border: #e1e6dc;
+  --color-input: #d7ddd0;
+  --color-ring: #10b981;
+  --color-primary: #059669;
+  --color-primary-hover: #047857;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #eef4fd;
+  --color-secondary-foreground: #2f5394;
+  --color-accent: #eaeee5;
+  --color-accent-foreground: #16211a;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-warning: #b45309;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  --shadow-card: 0 1px 2px rgb(16 48 31 / 0.04), 0 1px 3px rgb(16 48 31 / 0.06);
+  --shadow-pop: 0 10px 30px -10px rgb(16 48 31 / 0.25), 0 4px 10px -4px rgb(16 48 31 / 0.1);
+
+  --animate-fade-in: fade-in 180ms ease-out;
+  --animate-slide-up: slide-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: var(--color-softblue-100);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Printing (eligibility report: "Print / Save as PDF"). */
+.print-only {
+  display: none;
+}
+@media print {
+  [data-print="hide"] {
+    display: none !important;
+  }
+  .print-only {
+    display: block;
+  }
+  body,
+  .bg-background {
+    background: #fff !important;
+  }
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+    animation: none !important;
+  }
+  .break-inside-avoid {
+    break-inside: avoid;
+  }
+}
