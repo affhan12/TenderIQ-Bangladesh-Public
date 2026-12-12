@@ -1,0 +1,37 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Private uploads and runtime data (never commit)
+storage/*
+!storage/.gitkeep
+
+# The released domain model (1.8 MB, SHA-256 verified at load time) is committed on purpose.
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Logs, temporary files and generated secrets
+*.log
+logs/
+tmp/
+*.tmp
+*.part
+secrets/
+*.pem
+*.key
