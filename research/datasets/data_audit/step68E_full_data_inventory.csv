@@ -1,0 +1,6 @@
+folder,total_files,size_MB,file_types
+checkpoints,6,6.037,{'.csv': 6}
+checkpoints/feature_engineering,58,116.228,{'.pkl': 58}
+collected_data,6,5.395,{'.csv': 6}
+final_dataset,6,5.68,"{'.csv': 5, '.xlsx': 1}"
+processed,5,0.077,{'.csv': 5}

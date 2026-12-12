@@ -1,0 +1,8 @@
+Metric,Count
+Total Records,11117
+Unique Tender IDs,10583
+Duplicate Tender IDs,501
+Duplicate Records,534
+Exact Duplicate IDs,0
+Cross-Category Duplicate IDs,478
+Conflicting Duplicate IDs,23

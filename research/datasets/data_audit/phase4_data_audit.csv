@@ -1,0 +1,9 @@
+column,available,missing,filled
+tender_id,True,0,11117
+tender_title,True,0,11117
+organization,True,0,11117
+category,True,0,11117
+procurement_method,True,0,11117
+publication_date,True,0,11117
+closing_date,True,0,11117
+source_url,True,0,11117

@@ -1,0 +1,24 @@
+Quality_Check,Result
+Total Records,11117.0
+Total Columns,10.0
+Total Missing Values,0.0
+Unique Tender IDs,10583.0
+Duplicate Tender IDs,501.0
+Duplicate Records,534.0
+Exact Duplicate IDs,0.0
+Cross-Category Duplicate IDs,478.0
+Conflicting Duplicate IDs,23.0
+Invalid Publication Dates,0.0
+Invalid Closing Dates,0.0
+Closing Before Publication,0.0
+Submission Window Mismatch,0.0
+Missing Tender IDs,0.0
+Empty Tender IDs,0.0
+Unique Categories,10.0
+Missing Categories,0.0
+Empty Categories,0.0
+Unique Procurement Methods,7.0
+Missing Procurement Methods,0.0
+Empty Procurement Methods,0.0
+Statistical Outliers,714.0
+Outlier Percentage,6.42
