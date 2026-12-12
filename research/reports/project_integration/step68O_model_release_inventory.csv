@@ -1,0 +1,9 @@
+File_Name,File_Path,Size_MB
+tenderiq_domain_classification_pipeline.pkl,/content/drive/MyDrive/TenderIQ-BD/checkpoints/step67A_ml_preparation_20261112_144305/step67O_domain_model_release/tenderiq_domain_classification_pipeline.pkl,1.734
+domain_labels.json,/content/drive/MyDrive/TenderIQ-BD/checkpoints/step67A_ml_preparation_20261112_144305/step67O_domain_model_release/domain_labels.json,0.0
+final_metrics.json,/content/drive/MyDrive/TenderIQ-BD/checkpoints/step67A_ml_preparation_20261112_144305/step67O_domain_model_release/final_metrics.json,0.0
+5fold_cv_results.csv,/content/drive/MyDrive/TenderIQ-BD/checkpoints/step67A_ml_preparation_20261112_144305/step67O_domain_model_release/5fold_cv_results.csv,0.0
+5fold_cv_summary.csv,/content/drive/MyDrive/TenderIQ-BD/checkpoints/step67A_ml_preparation_20261112_144305/step67O_domain_model_release/5fold_cv_summary.csv,0.0
+model_error_records.csv,/content/drive/MyDrive/TenderIQ-BD/checkpoints/step67A_ml_preparation_20261112_144305/step67O_domain_model_release/model_error_records.csv,0.096
+domain_error_summary.csv,/content/drive/MyDrive/TenderIQ-BD/checkpoints/step67A_ml_preparation_20261112_144305/step67O_domain_model_release/domain_error_summary.csv,0.0
+release_manifest.json,/content/drive/MyDrive/TenderIQ-BD/checkpoints/step67A_ml_preparation_20261112_144305/step67O_domain_model_release/release_manifest.json,0.0

@@ -1,0 +1,22 @@
+{
+    "random_state": 42,
+    "test_size": 0.2,
+    "train_records": 8466,
+    "test_records": 2116,
+    "feature_columns": [
+        "tender_id",
+        "tender_title"
+    ],
+    "target_labels": [
+        "Construction & Civil Works",
+        "Electrical & Power Equipment",
+        "Hardware",
+        "IT Services",
+        "Industrial Machinery",
+        "Medical Equipment",
+        "Office Equipment & Furniture",
+        "Pharmaceuticals & Medical Supplies",
+        "Software",
+        "Vehicles & Transportation"
+    ]
+}

@@ -1,0 +1,25 @@
+source_cell,output_index,chart_label,file,size_bytes
+102,0,Tender Distribution Across 10 Categories,visualizations/cell_102_01_tender_distribution_across_10_categories.png,63308
+103,0,Percentage Distribution of Tender Categories,visualizations/cell_103_01_percentage_distribution_of_tender_categories.png,102456
+104,0,Tender Distribution by Procurement Method,visualizations/cell_104_01_tender_distribution_by_procurement_method.png,46561
+105,0,Top 15 Organizations by Tender Publication,visualizations/cell_105_01_top_15_organizations_by_tender_publication.png,238781
+106,0,Top 10 Tender Publishing Organizations,visualizations/cell_106_01_top_10_tender_publishing_organizations.png,194937
+108,0,Top 10 Tender Publishing Organizations,visualizations/cell_108_01_top_10_tender_publishing_organizations.png,55586
+109,0,Top 10 Tender Publishing Organizations,visualizations/cell_109_01_top_10_tender_publishing_organizations.png,59200
+110,0,Monthly Tender Publication Trend,visualizations/cell_110_01_monthly_tender_publication_trend.png,46777
+111,0,Monthly Tender Closing Trend,visualizations/cell_111_01_monthly_tender_closing_trend.png,47409
+113,0,Category vs Procurement Method Analysis,visualizations/cell_113_01_category_vs_procurement_method_analysis.png,88718
+114,0,Unique Organizations Across Tender Categories,visualizations/cell_114_01_unique_organizations_across_tender_categories.png,53829
+115,0,Distribution of Tender Submission Time,visualizations/cell_115_01_distribution_of_tender_submission_time.png,45075
+116,0,Tender Publication by Day of Week,visualizations/cell_116_01_tender_publication_by_day_of_week.png,38568
+117,0,Top 20 Most Frequent Words in Tender Titles,visualizations/cell_117_01_top_20_most_frequent_words_in_tender_titles.png,47095
+118,0,Missing Data Pattern Across Tender Dataset,visualizations/cell_118_01_missing_data_pattern_across_tender_dataset.png,50448
+119,1,Missing Data Percentage by Column,visualizations/cell_119_01_missing_data_percentage_by_column.png,72058
+168,0,Feature Distribution,visualizations/cell_168_01_feature_distribution.png,25570
+168,1,Feature Distribution,visualizations/cell_168_02_feature_distribution.png,22871
+293,0,Yearly Tender Publication Trend,visualizations/cell_293_01_yearly_tender_publication_trend.png,28772
+293,1,Yearly Tender Publication Trend,visualizations/cell_293_02_yearly_tender_publication_trend.png,34692
+293,2,Yearly Tender Publication Trend,visualizations/cell_293_03_yearly_tender_publication_trend.png,26009
+294,0,Yearly Tender Publication Trend,visualizations/cell_294_01_yearly_tender_publication_trend.png,26479
+294,1,Yearly Tender Publication Trend,visualizations/cell_294_02_yearly_tender_publication_trend.png,33074
+294,2,Yearly Tender Publication Trend,visualizations/cell_294_03_yearly_tender_publication_trend.png,26009

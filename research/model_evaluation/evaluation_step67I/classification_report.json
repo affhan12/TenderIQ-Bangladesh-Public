@@ -1,0 +1,86 @@
+{
+    "Construction & Civil Works": {
+        "precision": 0.9015384615384615,
+        "recall": 0.9865319865319865,
+        "f1-score": 0.9421221864951769,
+        "support": 297.0
+    },
+    "Electrical & Power Equipment": {
+        "precision": 0.9232876712328767,
+        "recall": 0.9628571428571429,
+        "f1-score": 0.9426573426573427,
+        "support": 350.0
+    },
+    "Hardware": {
+        "precision": 0.8651960784313726,
+        "recall": 0.9074550128534704,
+        "f1-score": 0.8858218318695107,
+        "support": 389.0
+    },
+    "IT Services": {
+        "precision": 0.9772727272727273,
+        "recall": 0.86,
+        "f1-score": 0.9148936170212766,
+        "support": 50.0
+    },
+    "Industrial Machinery": {
+        "precision": 0.9795918367346939,
+        "recall": 0.9504950495049505,
+        "f1-score": 0.964824120603015,
+        "support": 101.0
+    },
+    "Medical Equipment": {
+        "precision": 0.9785714285714285,
+        "recall": 0.9785714285714285,
+        "f1-score": 0.9785714285714285,
+        "support": 280.0
+    },
+    "Office Equipment & Furniture": {
+        "precision": 0.9326923076923077,
+        "recall": 0.941747572815534,
+        "f1-score": 0.9371980676328503,
+        "support": 206.0
+    },
+    "Pharmaceuticals & Medical Supplies": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 72.0
+    },
+    "Software": {
+        "precision": 0.8761904761904762,
+        "recall": 0.9154228855721394,
+        "f1-score": 0.8953771289537713,
+        "support": 201.0
+    },
+    "Vehicles & Transportation": {
+        "precision": 0.9662921348314607,
+        "recall": 0.9280575539568345,
+        "f1-score": 0.9467889908256881,
+        "support": 278.0
+    },
+    "micro avg": {
+        "precision": 0.9240228370663153,
+        "recall": 0.9460431654676259,
+        "f1-score": 0.9349033548100422,
+        "support": 2224.0
+    },
+    "macro avg": {
+        "precision": 0.9400633122495805,
+        "recall": 0.9431138632663487,
+        "f1-score": 0.9408254714630061,
+        "support": 2224.0
+    },
+    "weighted avg": {
+        "precision": 0.9254268925243352,
+        "recall": 0.9460431654676259,
+        "f1-score": 0.9351429466051988,
+        "support": 2224.0
+    },
+    "samples avg": {
+        "precision": 0.9300567107750473,
+        "recall": 0.9527410207939508,
+        "f1-score": 0.9350031505986137,
+        "support": 2224.0
+    }
+}

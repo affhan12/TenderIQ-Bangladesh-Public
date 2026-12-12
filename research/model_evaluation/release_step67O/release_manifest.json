@@ -1,0 +1,11 @@
+{
+    "module": "TenderIQ Domain Classification",
+    "model": "TF-IDF + OneVsRest + LinearSVC",
+    "input": "Tender Title",
+    "output": "10 Procurement Domains",
+    "training_records": 8466,
+    "testing_records": 2116,
+    "cross_validation_folds": 5,
+    "label_source": "e-GP category/search-derived labels",
+    "independent_document_validation": false
+}

@@ -1,0 +1,50 @@
+{
+    "project": "TenderIQ Bangladesh",
+    "step": "68O",
+    "created_at": "2026-11-12T17:44:14.113112",
+    "integration_status": "READY FOR APPLICATION INTEGRATION",
+    "main_dataset": {
+        "records": 11117
+    },
+    "metadata_dataset": {
+        "records": 11117,
+        "columns": 14
+    },
+    "assets": [
+        {
+            "Asset_Name": "Final Tender Dataset",
+            "File_Path": "/content/drive/MyDrive/TenderIQ-BD/data/final_dataset/tender_list_bangladesh.csv",
+            "Status": "AVAILABLE",
+            "Size_MB": 5.394,
+            "SHA256": "ce232c78c8d7c0f7239c30645d34fb6198c45e42b0f4d43a55da7c290d3e5141"
+        },
+        {
+            "Asset_Name": "Metadata Intelligence Dataset",
+            "File_Path": "/content/drive/MyDrive/TenderIQ-BD/checkpoints/step68J_metadata_intelligence_20261112_160459/metadata_intelligence_dataset.csv",
+            "Status": "AVAILABLE",
+            "Size_MB": 5.718,
+            "SHA256": "163a94fbf04cc44d585ac31a8dfe5fc03845f5cb57d9937c254a6392a5012a39"
+        },
+        {
+            "Asset_Name": "Metadata Validation Report",
+            "File_Path": "/content/drive/MyDrive/TenderIQ-BD/reports/metadata_intelligence/step68N_final_validation_report.csv",
+            "Status": "AVAILABLE",
+            "Size_MB": 0.0,
+            "SHA256": "1ffb4502c96c414ba03898f870c62f5e0c6756fe1c7113275317aad809b58655"
+        },
+        {
+            "Asset_Name": "Metadata Intelligence Report",
+            "File_Path": "/content/drive/MyDrive/TenderIQ-BD/reports/metadata_intelligence/metadata_intelligence_report.md",
+            "Status": "AVAILABLE",
+            "Size_MB": 0.004,
+            "SHA256": "36bcc0b9162b2a37d3663be49d1866e794046c254146341782b370bb92ba7d96"
+        },
+        {
+            "Asset_Name": "Domain Classification Model",
+            "File_Path": "/content/drive/MyDrive/TenderIQ-BD/checkpoints/step67A_ml_preparation_20261112_144305/step67O_domain_model_release/tenderiq_domain_classification_pipeline.pkl",
+            "Status": "AVAILABLE",
+            "Size_MB": 1.734,
+            "SHA256": "88b8e60f2c849b07f317ea27f8b8b87042c37b7f5659660548d8112639093b69"
+        }
+    ]
+}

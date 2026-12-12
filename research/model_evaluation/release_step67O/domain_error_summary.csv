@@ -1,0 +1,11 @@
+domain,false_positive,false_negative,total_errors,test_samples
+Hardware,55,36,91,389
+Software,26,17,43,201
+Electrical & Power Equipment,28,13,41,350
+Construction & Civil Works,32,4,36,297
+Vehicles & Transportation,9,20,29,278
+Office Equipment & Furniture,14,12,26,206
+Medical Equipment,6,6,12,280
+IT Services,1,7,8,50
+Industrial Machinery,2,5,7,101
+Pharmaceuticals & Medical Supplies,0,0,0,72

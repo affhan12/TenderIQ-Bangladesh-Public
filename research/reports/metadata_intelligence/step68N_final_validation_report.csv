@@ -1,0 +1,17 @@
+Validation_Check,Result
+Total Records,11117
+Total Columns,14
+Required Columns Missing,0
+Extra Columns,0
+Total Missing Values,0
+Invalid Publication Dates,0
+Invalid Closing Dates,0
+Negative Date Windows,0
+Missing Submission Windows,0
+Negative Submission Windows,0
+Missing Feature Columns,0
+Unique Tender IDs,10583
+Duplicate Tender Records,534
+In-Memory Shape,"(11117, 14)"
+Same Record Count,True
+Same Tender ID Order,True
