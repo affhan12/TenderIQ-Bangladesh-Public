@@ -40,7 +40,8 @@ ENV ENVIRONMENT=production \
     STORAGE_DIR=/tmp/tenderiq-storage \
     MYSQL_SSL_CA=/etc/ssl/certs/ca-certificates.crt \
     DB_POOL_SIZE=3 \
-    DB_MAX_OVERFLOW=2
+    DB_MAX_OVERFLOW=2 \
+    ML_MODEL_SHA256=88b8e60f2c849b07f317ea27f8b8b87042c37b7f5659660548d8112639093b69
 
 RUN useradd --create-home --uid 10001 appuser \
  && mkdir -p /tmp/tenderiq-storage \
