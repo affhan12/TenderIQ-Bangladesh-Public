@@ -3,15 +3,18 @@
 from __future__ import annotations
 
 import logging
+import threading
 import time
 import uuid
 from collections.abc import Awaitable, Callable
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import OperationalError
 
 from app.api.csrf import CSRFMiddleware
@@ -21,6 +24,52 @@ from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging, request_id_var
 
 logger = logging.getLogger("tenderiq.api")
+
+
+def _start_worker_thread(settings: Settings) -> tuple[threading.Thread, threading.Event]:
+    """Run the PDF extraction worker inside the API process (single-service hosting)."""
+    stop = threading.Event()
+
+    def loop() -> None:
+        from app.core.database import SessionLocal
+        from app.services import job_service
+        from app.workers import pdf_worker
+
+        try:
+            with SessionLocal() as db:
+                job_service.requeue_stale(db)
+        except Exception:
+            logger.exception("worker: could not re-queue stale jobs")
+        logger.info("worker thread started", extra={"poll_seconds": settings.worker_poll_seconds})
+        while not stop.is_set():
+            try:
+                busy = pdf_worker.run_one(settings)
+            except Exception:
+                logger.exception("worker loop error")
+                busy = False
+            if not busy:
+                stop.wait(settings.worker_poll_seconds)
+
+    thread = threading.Thread(target=loop, name="pdf-worker", daemon=True)
+    thread.start()
+    return thread, stop
+
+
+def _mount_frontend(app: FastAPI, dist: Path) -> None:
+    """Serve the built React app from the same origin as the API (client-side routes fall back to index.html)."""
+    root = dist.resolve()
+    index = root / "index.html"
+    if (root / "assets").is_dir():
+        app.mount("/assets", StaticFiles(directory=root / "assets"), name="assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def spa(full_path: str) -> Response:
+        if full_path == "api" or full_path.startswith("api/"):
+            return JSONResponse(status_code=404, content={"detail": "Not found.", "code": "not_found"})
+        candidate = (root / full_path).resolve()
+        if full_path and root in candidate.parents and candidate.is_file():
+            return FileResponse(candidate)
+        return FileResponse(index, headers={"Cache-Control": "no-cache"})
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -35,8 +84,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         _, status = get_classifier()
         if not status.loaded:
             logger.warning("domain model not loaded: %s", status.error)
+        worker = _start_worker_thread(settings) if settings.run_worker_in_api else None
         yield
-        print("DEBUG ENVIRONMENT:", settings.environment)
+        if worker is not None:
+            thread, stop = worker
+            stop.set()
+            thread.join(timeout=10)
 
     app = FastAPI(
         title=settings.app_name,
@@ -94,12 +147,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         logger.exception("unhandled error")
         return JSONResponse(status_code=500, content={"detail": "An unexpected error occurred.", "code": "internal_error"})
 
-    @app.get("/", include_in_schema=False)
-    def root() -> dict[str, str]:
-        return {"service": settings.app_name, "docs": "/docs"}
-
     for router in ALL_ROUTERS:
         app.include_router(router)
-    return app
 
-app = create_app()
+    dist = settings.frontend_dist_dir
+    if dist is not None and (dist / "index.html").is_file():
+        _mount_frontend(app, dist)
+    else:
+
+        @app.get("/", include_in_schema=False)
+        def root() -> dict[str, str]:
+            return {"service": settings.app_name, "docs": "/docs"}
+
+    return app

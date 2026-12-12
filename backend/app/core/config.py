@@ -31,6 +31,10 @@ class Settings(BaseSettings):
     #: Optional full SQLAlchemy URL; overrides the MYSQL_* values (used by tests).
     database_url: SecretStr | None = None
     db_echo: bool = False
+    #: CA bundle path. When set, MySQL connections use TLS (required by TiDB Cloud), e.g. /etc/ssl/certs/ca-certificates.crt
+    mysql_ssl_ca: str | None = None
+    db_pool_size: int = Field(default=10, ge=1)
+    db_max_overflow: int = Field(default=20, ge=0)
 
     # --- auth ----------------------------------------------------------------
     jwt_secret_key: SecretStr = Field(default=SecretStr(""), description="At least 32 random characters")
@@ -49,6 +53,12 @@ class Settings(BaseSettings):
 
     # --- CORS ----------------------------------------------------------------
     cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+
+    # --- hosting (single-service deployment, e.g. Render) ---------------------
+    #: Folder with the built React app (frontend/dist). When set, the API also serves the web app.
+    frontend_dist_dir: Path | None = None
+    #: Run the PDF extraction worker as a background thread inside the API process.
+    run_worker_in_api: bool = False
 
     # --- storage -------------------------------------------------------------
     storage_dir: Path = BASE_DIR / "storage" / "private"
@@ -130,7 +140,7 @@ class Settings(BaseSettings):
             host=self.mysql_host,
             port=self.mysql_port,
             database=self.mysql_database,
-            query={"charset": "utf8mb4"},
+            query={"charset": "utf8mb4", **({"ssl_ca": self.mysql_ssl_ca} if self.mysql_ssl_ca else {})},
         )
 
     def validate_for_runtime(self) -> None:

@@ -1,0 +1,31 @@
+# Render Blueprint for TenderIQ Bangladesh (free web service, Singapore).
+# Secrets marked "sync: false" are typed into the Render dashboard; they are never stored in Git.
+services:
+  - type: web
+    name: tenderiq-bd
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # Database: TiDB Cloud Starter (MySQL compatible, TLS)
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_PORT
+        value: "4000"
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: MYSQL_DATABASE
+        value: tenderiq_db
+      # Sign-in tokens (Render generates a random value)
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      # Demo: company accounts work without the e-mail code. Render's free plan blocks
+      # outbound SMTP (ports 25/465/587), so verification e-mails cannot be sent from it.
+      - key: REQUIRE_EMAIL_VERIFICATION
+        value: "false"

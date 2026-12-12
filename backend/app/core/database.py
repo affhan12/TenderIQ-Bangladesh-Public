@@ -19,7 +19,7 @@ def build_engine(url: object | None = None, echo: bool | None = None) -> Engine:
     if is_sqlite:
         kwargs["connect_args"] = {"check_same_thread": False}
     else:
-        kwargs.update(pool_recycle=1800, pool_size=10, max_overflow=20)
+        kwargs.update(pool_recycle=280, pool_size=settings.db_pool_size, max_overflow=settings.db_max_overflow)
     engine = create_engine(target, **kwargs)  # type: ignore[arg-type]
     if is_sqlite:
 
